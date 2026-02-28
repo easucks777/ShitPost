@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Shit Post{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <header class="header-main">
+        <div class="container d-flex align-items-center">
+            <a href="{% url 'news_page' %}" class="logo-link">
+                <img src="{% static 'img/logo.png' %}" alt="Logo" class="main-logo logo-img">
+                <span class="logo-text">SHIT POST</span>
+            </a>
+        </div>
+    </header>
+
+    <nav class="header-nav">
+        <div class="container d-flex justify-content-center gap-4">
+            <a href="{% url 'news_page' %}" class="nav-btn">ГЛАВНОЕ</a>
+            <a href="{% url 'about_page' %}" class="nav-btn">О НАС</a>
+            <a href="{% url 'suggest_news' %}" class="nav-btn">ПРЕДЛОЖИТЬ НОВОСТЬ</a>
+        </div>
+    </nav>
+
+    {% if messages %}
+    <div class="container mt-3">
+        {% for message in messages %}
+            <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm" role="alert" style="background-color: var(--p-brown); color: white;">
+                {{ message }}
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

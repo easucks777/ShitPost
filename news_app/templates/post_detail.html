@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <a href="{% url 'news_page' %}" class="btn btn-outline-secondary mb-4">← Назад</a>
+
+            <article class="full-post">
+                <span class="post-badge mb-2 d-inline-block">{{ post.category.name }}</span>
+                <h1 class="display-4 fw-bold mb-3">{{ post.title }}</h1>
+                <p class="text-muted small">{{ post.created_at|date:"d F Y, H:i" }}</p>
+
+                {% if ad %}
+                <div class="ad-banner my-4 p-3 rounded-4 d-flex align-items-center justify-content-between shadow-sm"
+                     style="background-color: #fcfaf9; border: 1px dashed var(--p-brown);">
+                    <div class="d-flex align-items-center">
+                        <img src="{{ ad.image_url }}" alt="AD" class="rounded-3"
+                             style="width: 80px; height: 80px; object-fit: cover;">
+                        <div class="ms-3">
+                            <span class="badge bg-secondary mb-1" style="font-size: 0.6rem;">РЕКЛАМА</span>
+                            <h6 class="mb-0 fw-bold">{{ ad.title }}</h6>
+                        </div>
+                    </div>
+                    <a href="{{ ad.link_url }}" target="_blank" class="post-link py-2 px-4" style="font-size: 0.8rem;">
+                        {{ ad.button_text }}
+                    </a>
+                </div>
+                {% endif %}
+                <div class="post-detail-img mb-4">
+                    <img src="{{ post.image_url }}" alt="{{ post.title }}" class="img-fluid rounded-4 shadow-sm w-100">
+                </div>
+
+                <div class="post-content fs-5">
+                    {{ post.content|linebreaks }}
+                </div>
+            </article>
+        </div>
+    </div>
+</main>
+{% endblock %}

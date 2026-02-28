@@ -1,0 +1,238 @@
+:root {
+    --p-brown: #5D4037;
+    --d-brown: #3E2723;
+    --black: #1A1A1A;
+    --white: #FFFFFF;
+    --bg: #F4F1EF;
+}
+
+body { background-color: var(--bg); font-family: sans-serif; }
+
+/* --- HEADER 1: LOGO FIX --- */
+.header-main {
+    background-color: var(--black);
+    padding: 15px 0;
+}
+.logo-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+.main-logo {
+    height: 60px !important; /* Увеличили лого */
+    width: auto;
+}
+.logo-text {
+    color: white;
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin-left: 15px;
+    letter-spacing: 2px;
+}
+
+/* --- HEADER 2: HOVERS --- */
+.header-nav {
+    background-color: var(--p-brown);
+    padding: 12px 0;
+}
+.nav-btn {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.85rem;
+    padding: 5px 10px;
+    transition: 0.3s;
+    border-radius: 4px;
+}
+.nav-btn:hover {
+    background-color: rgba(255,255,255,0.15);
+    color: #ffd8cc;
+}
+
+/* --- HEADER 3: CATEGORIES --- */
+.header-sub {
+    background-color: var(--d-brown);
+    padding: 10px 0;
+}
+.btn-cat {
+    background: white;
+    color: var(--d-brown);
+    text-decoration: none;
+    padding: 4px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: 0.2s;
+}
+.btn-cat:hover, .btn-cat.active {
+    background: var(--p-brown);
+    color: white;
+}
+.search-field {
+    background-color: #ffffff !important; /* Чистый белый фон */
+    border: 1px solid rgba(255,255,255,0.2) !important;
+    color: #1A1A1A !important; /* Текст теперь ЧЕРНЫЙ и его видно */
+    font-weight: 500;
+}
+
+.search-field::placeholder {
+    color: #6c757d; /* Цвет подсказки "Поиск новостей..." сделаем серым */
+}
+
+/* Чтобы при клике текст тоже оставался черным */
+.search-field:focus {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: 0 0 0 0.25rem rgba(93, 64, 55, 0.25); /* Легкое коричневое свечение при фокусе */
+}
+
+/* --- NEWS GRID FIX --- */
+.section-title {
+    font-weight: 900;
+    border-left: 5px solid var(--p-brown);
+    padding-left: 15px;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); /* Широкие карточки */
+    gap: 30px;
+}
+
+.post-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.post-img img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.post-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.post-badge {
+    background: #f0edea;
+    color: var(--p-brown);
+    font-size: 0.7rem;
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 4px;
+    align-self: flex-start;
+    margin-bottom: 12px;
+}
+
+.post-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    line-height: 1.3;
+    min-height: 3em; /* Чтобы заголовки не прыгали */
+}
+
+.post-date { font-size: 0.8rem; color: #888; margin-bottom: 20px; }
+
+.post-link {
+    background: var(--black);
+    color: white;
+    text-align: center;
+    padding: 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: auto;
+    transition: 0.3s;
+}
+
+.post-link:hover {
+    background: var(--p-brown);
+}
+/* 1. ФИКС КАРТИНКИ ЛОГОТИПА */
+.logo-img {
+    height: 50px !important;
+    width: auto;
+    /* Если картинка темная, этот фильтр сделает её светлой и заметной */
+    filter: brightness(0) invert(1) drop-shadow(0 0 5px rgba(255,255,255,0.2));
+    margin-right: 10px;
+}
+
+/* 2. РАСШИРЕНИЕ ТРЕТЬЕГО ХЕДЕРА */
+.header-sub {
+    background-color: var(--d-brown);
+    min-height: 60px; /* Гарантированная минимальная высота */
+    display: flex;
+    align-items: center;
+}
+
+/* 3. ХОВЕР АНИМАЦИЯ КАРТОЧЕК */
+.post-card {
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.post-card:hover {
+    transform: translateY(-10px); /* Карточка плавно подпрыгивает */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Эффект для картинки при наведении */
+.post-card:hover .post-img img {
+    transform: scale(1.05);
+    transition: transform 0.5s ease;
+}
+
+.post-img {
+    overflow: hidden; /* Чтобы картинка не вылезала за границы при увеличении */
+}
+
+/* 4. ХОВЕР КНОПОК ВО ВТОРОМ ХЕДЕРЕ (если еще не было) */
+.nav-btn {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-btn::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: white;
+    transition: width 0.3s ease;
+}
+
+.nav-btn:hover::after {
+    width: 100%;
+}
+.post-content {
+    line-height: 1.8;
+    color: #333;
+}
+
+.post-detail-img img {
+    max-height: 500px;
+    object-fit: cover;
+}
+
+/* Кнопка "Назад" в стиле твоего сайта */
+.btn-outline-secondary {
+    border-color: var(--p-brown);
+    color: var(--p-brown);
+}
+
+.btn-outline-secondary:hover {
+    background-color: var(--p-brown);
+    border-color: var(--p-brown);
+    color: white;
+}

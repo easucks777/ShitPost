@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="header-sub py-3">
+    <div class="container d-flex align-items-center justify-content-between flex-wrap gap-3">
+        <div class="filter-group d-flex gap-2 align-items-center">
+            <a href="{% url 'news_page' %}{% if request.GET.search %}?search={{ request.GET.search }}{% endif %}"
+               class="btn-cat {% if not selected_categories %}active order-first{% endif %}">
+               Все новости
+            </a>
+
+            {% for category in categories %}
+                <a href="?{% for val in selected_categories %}{% if val != category.id|stringformat:'s' %}category={{ val }}&{% endif %}{% endfor %}{% if category.id|stringformat:'s' not in selected_categories %}category={{ category.id }}&{% endif %}{% if request.GET.search %}search={{ request.GET.search }}{% endif %}"
+                   class="btn-cat {% if category.id|stringformat:'s' in selected_categories %}active order-first{% endif %}">
+                   {{ category.name }}
+                </a>
+            {% endfor %}
+        </div>
+        <div class="search-box">
+            <form action="" method="get">
+                <input type="text" name="search" placeholder="Поиск новостей..."
+                       class="form-control form-control-sm search-field"
+                       value="{{ request.GET.search|default:'' }}">
+            </form>
+        </div>
+    </div>
+</div>
+
+<main class="container my-5">
+    <h2 class="section-title mb-4">ВСЕ НОВОСТИ</h2>
+    <div class="news-grid">
+        {% for post in posts %}
+        <article class="post-card">
+            <div class="post-img">
+                <img src="{{ post.image_url }}" alt="{{ post.title }}">
+            </div>
+            <div class="post-body">
+                <span class="post-badge">{{ post.category.name }}</span>
+                <h3 class="post-title">{{ post.title }}</h3>
+                <p class="post-date">{{ post.created_at|date:"d F Y" }}</p>
+                <a href="{% url 'post_detail' pk=post.pk %}" class="post-link">Читать</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}
